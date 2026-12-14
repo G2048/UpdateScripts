@@ -6,13 +6,12 @@ mkdir $PROJECT_NAME/src/internal
 mkdir $PROJECT_NAME/src/pkg
 mkdir $PROJECT_NAME/src/config
 mkdir $PROJECT_NAME/src/version
-mkdir $PROJECT_NAME/src/print
 mkdir $PROJECT_NAME/build
 
 
-echo "package main\n\nfunc main() {\n\n}" > $PROJECT_NAME/src/cmd/main.go
+echo -n "package main\n\nfunc main() {\n\n}\n" > $PROJECT_NAME/src/cmd/main.go
 touch $PROJECT_NAME/Makefile
-echo "build/*" > $PROJECT_NAME/.gitingnore
+echo -n "build/*\n.*\n" > $PROJECT_NAME/.gitignore
 
 cd $PROJECT_NAME && go mod init "github.com/G2048/${PROJECT_NAME}"
 cd -
