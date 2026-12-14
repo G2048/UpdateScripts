@@ -1,13 +1,35 @@
-go install github.com/jesseduffield/lazydocker@latest
-go install github.com/codesenberg/bombardier@latest
-go install github.com/wagoodman/dive@latest
-# go install github.com/julien040/anyquery@latest
-go install github.com/bastengao/gncdu@latest
-go install github.com/ajayd-san/gomanagedocker@main
-go install github.com/jesseduffield/lazygit@latest
-# curl -fsSL https://raw.githubusercontent.com/GianlucaP106/mynav/main/install.bash | bash
-go install -v github.com/ogen-go/ogen/cmd/ogen@latest
-go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+_CURRENT_VERSION=$(go version)
+CURRENT_VERSION=$(go version | awk '{v=substr($3, 3); gsub(/\./, "",v); print v}')
 
-sudo curl -L https://github.com/bcicen/ctop/releases/download/v0.7.7/ctop-0.7.7-linux-amd64 -o /usr/local/bin/ctop ; sudo chmod +x /usr/local/bin/ctop
+echo "CURRENT_VERSION=$_CURRENT_VERSION"
+
+URL_GO_VERSIONS="https://go.dev/dl/?mode=json" #&include=all"
+
+# with go prefix: go1.23.4
+_REMOTE_VERSION=$(curl -s $URL_GO_VERSIONS | jq -r '.[].version' | awk 'NR==1 {print $1}')
+# without go prefix: 1234
+REMOTE_VERSION=$(echo $_REMOTE_VERSION | awk '{v=substr($1, 3); gsub(/\./, "",v); print v}')
+echo "REMOTE_VERSION=$_REMOTE_VERSION"
+
+CURRENT_VERSION=$(go version | awk '{v=substr($3, 3); gsub(/\./, "",v); print v}')
+
+function _update_go {
+        go_version=$1
+        package_name="${go_version}.linux-amd64.tar.gz"
+        curl -L "https://go.dev/dl/${package_name}" -o $package_name
+
+        sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf $package_name
+
+        rm $package_name
+
+        echo
+        go version
+}
+
+if [[ $REMOTE_VERSION -gt $CURRENT_VERSION ]]; then
+        _update_go $_REMOTE_VERSION
+else 
+        echo Installed last version!
+fi
+
+
