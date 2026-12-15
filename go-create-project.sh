@@ -9,9 +9,9 @@ mkdir $PROJECT_NAME/src/version
 mkdir $PROJECT_NAME/build
 
 
-echo -n "package main\n\nfunc main() {\n\n}\n" > $PROJECT_NAME/src/cmd/main.go
+echo -en "package main\n\nfunc main() {\n\n}\n" > $PROJECT_NAME/src/cmd/main.go
 touch $PROJECT_NAME/Makefile
-echo -n "build/*\n.*\n" > $PROJECT_NAME/.gitignore
+echo -en "build/*\n.*\n" > $PROJECT_NAME/.gitignore
 
 cd $PROJECT_NAME && go mod init "github.com/G2048/${PROJECT_NAME}"
 cd -
